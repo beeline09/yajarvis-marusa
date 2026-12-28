@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package vk.voice.grpc.front.v1.model.client;
+
+message DeviceInfo {
+  string serial = 1;
+  string version = 2;
+  string brand = 3;
+}

@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package vk.voice.grpc.front.v1.model.client;
+
+enum MediaState {
+  MEDIA_STATE_UNSPECIFIED = 0;
+  MEDIA_STATE_STOP = 1;
+  MEDIA_STATE_PLAY = 2;
+}

@@ -1,0 +1,34 @@
+{
+  "id": "marusa",
+  "name": "Маруся",
+  "version": "0.1.4",
+  "description": "Голос и распознавание Маруси (облако ВК) как голосовой режим ассистента. Сам создаёт аккаунт устройства и привязывается к VK прямо из панели — приложение и бэкап не нужны.",
+  "author": "adiga",
+  "kind": "rust",
+  "main": "marusa-plugin",
+  "arch": "arm64",
+  "api": 2,
+  "category": "assistant",
+  "icon": "voice",
+  "provides": [
+    "realtime",
+    "tools"
+  ],
+  "permissions": [],
+  "min_core": "0.11.2",
+  "reboot_on_update": false,
+  "actions": [
+    {
+      "id": "vk-login",
+      "label": "Войти через VK"
+    },
+    {
+      "id": "status",
+      "label": "Статус аккаунта"
+    },
+    {
+      "id": "reset",
+      "label": "Начать заново (новый аккаунт устройства)"
+    }
+  ]
+}

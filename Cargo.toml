@@ -1,0 +1,31 @@
+[package]
+name = "marusa-plugin"
+version = "0.1.4"
+edition = "2024"
+description = "Маруся (облако ВК) как голосовой режим Джарвиса для VK Капсулы: свой аккаунт устройства, вход через VK из панели"
+license = "MIT"
+
+[dependencies]
+jarvis-plugin-sdk = { git = "https://github.com/newfpv/YaJarvis", package = "jarvis-plugin-sdk", features = ["process"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "macros", "io-std", "sync", "time", "net", "io-util"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tonic = { version = "0.13", features = ["tls-ring", "tls-webpki-roots"] }
+prost = "0.13"
+prost-types = "0.13"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring"] }
+webpki-roots = "0.26"
+base64 = "0.22"
+getrandom = "0.3"
+
+[build-dependencies]
+tonic-build = "0.13"
+prost-build = "0.13"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

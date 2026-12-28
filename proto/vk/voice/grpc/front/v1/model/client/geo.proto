@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package vk.voice.grpc.front.v1.model.client;
+
+import "google/protobuf/wrappers.proto";
+
+message Coords {
+  google.protobuf.DoubleValue longitude = 1;
+  google.protobuf.DoubleValue latitude = 2;
+}

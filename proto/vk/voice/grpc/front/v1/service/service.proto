@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+// Восстановлено по шаблонным именам в бинарнике voice-agent:
+// GrpcClientBidi<…service.Phrase::Stub, ClientAsyncReaderWriter<SpeechRequest, SpeechResponse>>,
+// GrpcClientUnari<…service.ClientProbe::Stub, …>. Сами описания сервисов в образ не зашиты.
+package vk.voice.grpc.front.v1.service;
+
+import "vk/voice/grpc/front/v1/api/phrase/speech.proto";
+import "vk/voice/grpc/front/v1/api/phrase/result.proto";
+import "vk/voice/grpc/front/v1/api/client_probe/auth_ready.proto";
+
+service Phrase {
+  rpc Speech(stream vk.voice.grpc.front.v1.api.phrase.SpeechRequest) returns (stream vk.voice.grpc.front.v1.api.phrase.SpeechResponse);
+  rpc GetResult(vk.voice.grpc.front.v1.api.phrase.GetResultRequest) returns (vk.voice.grpc.front.v1.api.phrase.GetResultResponse);
+}
+
+service ClientProbe {
+  rpc AuthReady(vk.voice.grpc.front.v1.api.client_probe.AuthReadyRequest) returns (vk.voice.grpc.front.v1.api.client_probe.AuthReadyResponse);
+}

@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package vk.voice.grpc.front.v1.model.client;
+
+message ClientData {
+  bytes json = 1;
+}
